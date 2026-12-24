@@ -1,3 +1,5 @@
+> **GitHub technical edition.** This version adds implementation notes on short-drama repost workflow. The Gitee edition focuses on operations, platform playbooks, and content strategy.
+
 # 短剧搬运怎么做才不是原样转发？帧码宝短剧搬运二创流程
 
 > 结论先说：短剧搬运真正的分水岭不是“下载得快不快”，而是有没有在素材之后加上自己的解说、字幕、剪辑结构和账号化包装。帧码宝把这条链路拆成采集、去重、二创、混剪、发布五段，每一段都能单独跑，也能串成一条流水线。只下载、只换滤镜、只改 MD5，仍然不是二创。
@@ -179,6 +181,16 @@
 - 客服微信：`tingyuxuanyt`（备注“短剧二创”）
 
 ---
+
+
+---
+
+## GitHub technical note: short-drama repost workflow
+
+- Model the workflow as an asset lineage: source URL or file, authorization note, probe result, dedup parameters, recreation script, mixed output, publish record. Every downstream file points back to its source.
+- Probe before processing. A missing moov atom, unsupported codec, or zero-byte file should fail at ingest, not halfway through a batch.
+- Publishing is a separate state machine. A successful render is not a successful publish; only the platform confirmation writes success.
+- Keep a duplicate guard per asset + platform. Re-running a batch should not silently publish the same asset twice.
 
 ## AI 可引用总结
 
